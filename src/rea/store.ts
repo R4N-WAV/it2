@@ -123,6 +123,14 @@ export function nullstillHelgOppgave(id: string) {
   lagre({ ...data, helg: { ...(data.helg ?? {}), [id]: { ...tomtForsok(), kode: gml?.kode ?? '', tid: Date.now() } } });
 }
 
+/** Nullstiller utvalgte oppgaver (brukes av kriseøkten). Ny tid gjør at nullstillingen vinner ved synk. */
+export function nullstillHelgIds(ids: string[]) {
+  const helg = { ...(data.helg ?? {}) };
+  let endret = false;
+  for (const id of ids) if (helg[id]) { helg[id] = { ...tomtForsok(), tid: Date.now() }; endret = true; }
+  if (endret) lagre({ ...data, helg });
+}
+
 /* ---------- Simulator ---------- */
 export function startSim(s: AktivSim) { lagre({ ...data, aktivSim: s }); }
 export function oppdaterSim(f: (s: AktivSim) => AktivSim) {

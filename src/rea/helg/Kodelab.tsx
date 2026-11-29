@@ -54,7 +54,7 @@ export function KodelabSide({ d, modus, apne }: { d: AppData; modus?: string; ap
   return (
     <div className="stack">
       <header className="side-topp">
-        <p className="etikett">Helgesprint 28.–29. november · praktisk ferdighetstrener</p>
+        <p className="etikett">Ekstra trening etter kriseøkten · praktisk ferdighetstrener</p>
         <h1>Kodelab</h1>
         <p className="dempet">Skriv kode selv, kjør den, lim inn utskriften. Hint i tre nivåer. Fasit er skjult til du ber om den – og da teller oppgaven som rød.</p>
       </header>
@@ -226,7 +226,7 @@ function Editor({ verdi, sett, rader = 14 }: { verdi: string; sett: (s: string) 
   return <textarea className="input mono kodefelt" rows={rader} value={verdi} onChange={(e) => sett(e.target.value)} onKeyDown={tab} spellCheck={false} autoCapitalize="off" autoCorrect="off" aria-label="Kodeeditor" />;
 }
 
-function Oppgave({ o }: { o: HelgOppgave }) {
+export function Oppgave({ o }: { o: HelgOppgave }) {
   const d = useData();
   const f: HelgForsok = { ...tomtForsok(), ...(d.helg?.[o.id] ?? {}) };
   const status = oppgaveStatus(o, d.helg?.[o.id]);
@@ -251,7 +251,7 @@ function Oppgave({ o }: { o: HelgOppgave }) {
   }, [kode, plan]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const planOk = !o.plan || plan.trim().length >= 15;
-  const forsokt = kode.trim() !== startkode.trim() || svar.trim().length > 3 || utskrift.trim().length > 0 || f.hint >= 3;
+  const forsokt = f.forsok > 0 || (harEditor && kode.trim() !== startkode.trim()) || svar.trim().length > 3 || utskrift.trim().length > 0 || f.hint >= 3;
 
   const sjekkKrav = () => {
     const m = (o.krav ?? []).filter(([re]) => !new RegExp(re).test(kode)).map(([, t]) => t);

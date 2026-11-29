@@ -1,0 +1,22 @@
+/* KRISEØKT – 2 TIMER */
+.krise .faner { flex-wrap: wrap; }
+.krise-deler { display: flex; flex-direction: column; gap: 8px; }
+.krise-del { display: grid; grid-template-columns: 110px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--kant); border-radius: 12px; }
+.krise-del.aktiv { border-color: var(--aksent); background: var(--aksent-svak); }
+.krise-del-tid, .krise-del-tekst { display: flex; flex-direction: column; gap: 2px; }
+.krise-del-handling { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+@media (max-width: 640px) {
+  .krise-del { grid-template-columns: 1fr; }
+  .krise-del-handling { flex-direction: row; justify-content: space-between; align-items: center; }
+}
+.krise-status { gap: 6px; }
+.krise-mini { position: sticky; top: 50px; z-index: 5; display: flex; justify-content: space-between; gap: 8px; padding: 6px 12px; border-radius: 10px; background: var(--flate); border: 1px solid var(--kant); font-size: 13px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.krise-mini.over { border-color: var(--gul); }
+.krise-del-tittel { margin: 0; font-size: 20px; }
+.krise-prikker { display: flex; flex-wrap: wrap; gap: 6px; }
+.krise-prikk { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--kant); background: var(--flate); color: var(--tekst); font-weight: 700; cursor: pointer; }
+.krise-prikk.ferdig { background: var(--gronn-svak); border-color: var(--gronn); color: var(--gronn); }
+.krise-prikk.aktiv { border-color: var(--aksent); outline: 3px solid var(--aksent-svak); }
+.krise-nav { margin-top: 4px; }
+.svarramme { font-style: italic; line-height: 1.6; }
+.krise-okt .oppgavetekst, .krise-okt .flate { font-size: 16px; }

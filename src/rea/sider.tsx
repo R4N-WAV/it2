@@ -19,7 +19,7 @@ import type { AppData, KmId } from './typer';
 import { HelgBeredskap, HelgOkt } from './helg/Kodelab';
 import { beredskap, datoNokkel, forfalteRep, gjentakendeFeil, mestring } from './vurdering';
 
-export type Side = 'idag' | 'kodelab' | 'plan' | 'les' | 'verksted' | 'muntlig' | 'sim' | 'bank' | 'feil' | 'info' | 'innstillinger' | 'mer';
+export type Side = 'krise' | 'idag' | 'kodelab' | 'plan' | 'les' | 'verksted' | 'muntlig' | 'sim' | 'bank' | 'feil' | 'info' | 'innstillinger' | 'mer';
 export type Apne = (tittel: string, lag: (lukk: () => void) => ReactNode) => void;
 export type GaTil = (side: Side, param?: string) => void;
 
@@ -108,7 +108,11 @@ export function Dashboard({ d, apne, gaTil }: { d: AppData; apne: Apne; gaTil: G
   return (
     <div className="stack">
       <SynkPaminnelse onOppsett={() => gaTil('innstillinger', 'synk')} />
-      {dag === 'eksamen' ? <EksamensdagKort /> : dag ? <DagensHelt dag={dag} d={d} apne={apne} gaTil={gaTil} igjen={igjen} /> : (
+      {dag === 'eksamen' ? <EksamensdagKort /> : dag ? (
+        <section className="helt"><p className="etikett lys">{igjen} {igjen === 1 ? 'dag' : 'dager'} til REA3050 (man. 30.11)</p><h1>Kveldens plan: KRISEØKT – 2 timer</h1>
+          <p className="helt-tekst">Den gamle helgeplanen er erstattet av én intensiv økt (17:30–19:30). Start der.</p>
+          <button className="knapp stor lys-knapp" onClick={() => gaTil('krise')}>Gå til kriseøkten</button></section>
+      ) : (
         <section className="helt"><h1>Eksamensdagen er passert</h1><p>Appen kan fortsatt brukes til repetisjon.</p></section>
       )}
 
@@ -173,30 +177,6 @@ export function Dashboard({ d, apne, gaTil }: { d: AppData; apne: Apne; gaTil: G
   );
 }
 
-function DagensHelt({ dag, d, apne, gaTil, igjen }: { dag: Studiedag; d: AppData; apne: Apne; gaTil: GaTil; igjen: number }) {
-  const kort = !!d.kortversjon[dag.dato];
-  const blokker = dag.blokker.filter((b) => b.type !== 'pause' && (!kort || b.kort > 0));
-  const ferdige = d.plan[dag.dato] ?? [];
-  const neste = blokker.find((b) => !ferdige.includes(b.id));
-  const iDagDato = datoNokkel(iDag());
-  return (
-    <section className="helt" aria-labelledby="dag-tittel">
-      <p className="etikett lys">Helgesprint dag {dag.nr} av 2 · {fmtDato(dag.dato)} · {igjen} {igjen === 1 ? 'dag' : 'dager'} til REA3050 (man. 30.11){dag.dato !== iDagDato && ' · planlagt dag'}</p>
-      <h1 id="dag-tittel">{dag.tittel}</h1>
-      <p className="helt-tekst">{dag.hovedmal}</p>
-      <div className="helt-fremdrift"><Fremdrift verdi={blokker.length ? blokker.filter((b) => ferdige.includes(b.id)).length / blokker.length : 0} /><span>{blokker.filter((b) => ferdige.includes(b.id)).length} av {blokker.length} blokker{kort && ' · 4-timers redningsplan'}</span></div>
-      {neste ? (
-        <div className="neste">
-          <div className="neste-info"><span className="neste-ikon"><Ikon navn="spill" /></span>
-            <div><p className="etikett lys">Neste · {kort ? `${neste.kort} min` : `${neste.start}–${neste.slutt}`}</p><p className="neste-tittel">{neste.tittel}</p></div></div>
-          <button className="knapp stor lys-knapp" onClick={() => startBlokk(neste, dag, d, apne, gaTil)}>Start</button>
-        </div>
-      ) : <div className="neste"><p className="neste-tittel">Alle blokker er gjort i dag. Sjekk dagens krav og beredskapen under.</p></div>}
-      <button className="lenkeknapp lys" onClick={() => gaTil('plan', dag.dato)}>Se hele dagsplanen og dagens krav →</button>
-    </section>
-  );
-}
-
 function EksamensdagKort() {
   return (
     <section className="helt">
@@ -214,7 +194,7 @@ export function PlanSide({ d, dato, apne, gaTil }: { d: AppData; dato?: string; 
   const original = delSeksjoner('DEL VI');
   return (
     <div className="stack">
-      <header className="side-topp"><p className="etikett">Lørdag 28. og søndag 29. november 2026 · eksamen mandag 30.</p><h1>Helgeplan</h1>
+      <header className="side-topp"><p className="etikett">ARKIV – erstattet av KRISEØKT – 2 timer (søndag 29.11 kl. 17:30–19:30)</p><h1>Gammel helgeplan (arkiv)</h1>
         <p className="dempet">Den gamle planen 23.–27. november er fjernet. Klokkeslett er forslag – kryss av det du gjør. Planen er ingen garanti; rekker du bare deler, prioriter å skrive og forklare enkel kode.</p></header>
       <ol className="dagvelger">
         {STUDIEDAGER.map((x) => {
@@ -617,7 +597,7 @@ export function InfoSide({ gaTil }: { gaTil: GaTil }) {
 
 /* ======================= MER / INNSTILLINGER ======================= */
 export function MerSide({ gaTil }: { gaTil: GaTil }) {
-  const valg: [Side, string, string][] = [['verksted', 'Verksted', 'Eldre praktiske mikrooppgaver og caser'], ['bank', 'Oppgavebank', 'Alle spørsmål, oppgaver og caser'], ['feil', 'Feillogg', 'Feil og svakheter'], ['info', 'Eksamensrammer og begreper', 'Oslo-modellen, kilder, begrepsliste'], ['innstillinger', 'Innstillinger', 'Tema, eksport/import, nullstill']];
+  const valg: [Side, string, string][] = [['idag', 'Status', 'Beredskap og kompetansemål'], ['sim', 'Simulator', 'Muntlig eksamenssimulering'], ['verksted', 'Verksted', 'Eldre praktiske mikrooppgaver og caser'], ['bank', 'Oppgavebank', 'Alle spørsmål, oppgaver og caser'], ['feil', 'Feillogg', 'Feil og svakheter'], ['info', 'Eksamensrammer og begreper', 'Oslo-modellen, kilder, begrepsliste'], ['innstillinger', 'Innstillinger', 'Tema, eksport/import, nullstill']];
   return <div className="stack"><h1>Mer</h1>{valg.map(([s, n, b]) => <button key={s} className="flate valgknapp" onClick={() => gaTil(s)}><b>{n}</b><span className="liten dempet">{b}</span></button>)}</div>;
 }
 

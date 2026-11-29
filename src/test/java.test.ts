@@ -8,13 +8,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { HELG_OPPGAVER } from '../rea/helg/oppgaver';
+import { KRISE_OPPGAVER } from '../rea/krise/oppgaver';
 import { normaliserSvar, utskriftStemmer } from '../rea/helg/mestring';
 
 const harJava = (() => { try { execFileSync('java', ['-version'], { stdio: 'ignore' }); return true; } catch { return false; } })();
 
 describe.skipIf(!harJava)('Java-fasitene kjører og gir forventet utskrift', () => {
   const dir = mkdtempSync(join(tmpdir(), 'helg-java-'));
-  for (const o of HELG_OPPGAVER.filter((x) => x.fasitKode)) {
+  for (const o of [...HELG_OPPGAVER, ...KRISE_OPPGAVER].filter((x) => x.fasitKode)) {
     it(`${o.id} – ${o.tittel}`, () => {
       const sub = mkdtempSync(join(dir, 'o-'));
       const fil = join(sub, 'Main.java');

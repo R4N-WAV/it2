@@ -6,7 +6,26 @@ informasjonsskrivet i Privatistportalen har alltid forrang.
 
 **Åpne appen:** https://r4n-wav.github.io/it2/ (krever PIN-kode)
 
-## Helgesprint 28.–29. november (hovedsaken)
+## KRISEØKT – 2 TIMER (søndag 29.11 kl. 17:30–19:30) – hovedsaken
+
+Appen åpner nå på **KRISEØKT – 2 timer** (`#krise`). Én knapp – **Start økten** / **Fortsett der jeg slapp** – og sju deler
+med tidsbudsjett (8/25/25/20/20/17/5 min). Timeren regnes fra du trykker Start og veileder, men avbryter aldri.
+
+- Innhold fra `src/fagstoff/IT2_REA3050_PENSUM_OG_2TIMERS_EKSAMENSTRENING.md` (lokalt/offline). Lesestoffet deles i 19
+  seksjoner merket MÅ KUNNE / BØR KUNNE; fasit for minioppgaver er fjernet fra lesestoffet og gjort om til aktive oppgaver.
+- Hver lesing etterfølges av **skjul teksten og hent fram fra hukommelsen** (fritekst før modellsvar).
+- ~30 kriseoppgaver (`src/rea/krise/oppgaver.ts`): forutsi, spor, fullfør, feilsøk, skriv selv, forklar, alternativ, overfør
+  – pluss lagersystemet bygget stegvis (plan → pseudokode → `selg` → lagerverdi/finnVare → testtabell → alternativ lagring).
+  Tre trinnvise hint (skjult), fasit separat og først etter forsøk. Alle Java-fasiter kjøres i testene.
+- **Muntlig sensor**: ett spørsmål om gangen, oppfølgingsspørsmål, modellsvar først etter begge svar, «Jeg står fast» gir
+  hjelpespørsmål og startsetning (ikke «jeg kan ikke»).
+- **Mestring 0–4** for 12 kjerneområder og **diagnostisk rapport** som skiller selvstendig / med støtte / fasitbasert, viser
+  hva som bør repeteres, hva som ikke ble rukket, og en ærlig usikkerhetsvurdering. Ingen garanti om bestått.
+- Fremdrift: egen localStorage-nøkkel `it2-krise-2timer-v1` + oppgaveforsøk med `k-`-id-er i hovedlagringen.
+  «Nullstill kriseøkten» sletter bare kriseøkten – Kodelab-historikk og annet beholdes.
+- Den gamle helgeplanen er fjernet fra menyen (finnes som arkiv på `#plan`).
+
+## Tidligere: helgesprint 28.–29. november (Kodelab – fortsatt tilgjengelig som ekstra trening)
 
 - **Kodelab**: ~95 praktiske oppgaver (alle oppgavene i helgepraksisfilen + egne varianter) i læringsstigen
   Se → Forutsi → Spor → Fullfør → Rett → Endre → Skriv selv → Forklar → Alternativ → Overfør, for variabler, if/else,

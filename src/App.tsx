@@ -14,25 +14,26 @@ import { SynkMerke } from './rea/SynkOppsett';
 import { forfalteRep } from './rea/vurdering';
 import { useTema, type Tema } from './theme';
 import { KodelabSide } from './rea/helg/Kodelab';
+import { KriseSide } from './rea/krise/Krise';
 
 const MENY: { side: Side; navn: string; ikon: string; mobil: boolean }[] = [
-  { side: 'idag', navn: 'I dag', ikon: 'idag', mobil: true },
-  { side: 'plan', navn: 'Helgeplan', ikon: 'plan', mobil: true },
+  { side: 'krise', navn: 'KRISEØKT – 2 timer', ikon: 'spill', mobil: true },
+  { side: 'idag', navn: 'Status', ikon: 'idag', mobil: false },
   { side: 'kodelab', navn: 'Kodelab', ikon: 'kode', mobil: true },
   { side: 'muntlig', navn: 'Muntlig sensor', ikon: 'mikrofon', mobil: true },
-  { side: 'les', navn: 'Les (oppslag)', ikon: 'bok', mobil: true },
+  { side: 'les', navn: 'Kompendium (oppslag)', ikon: 'bok', mobil: true },
   { side: 'verksted', navn: 'Verksted', ikon: 'ov', mobil: false },
-  { side: 'sim', navn: 'Simulator', ikon: 'eksamen', mobil: true },
+  { side: 'sim', navn: 'Simulator', ikon: 'eksamen', mobil: false },
   { side: 'bank', navn: 'Oppgavebank', ikon: 'kort', mobil: false },
   { side: 'feil', navn: 'Feillogg', ikon: 'advarsel', mobil: false },
   { side: 'info', navn: 'Eksamen og begreper', ikon: 'mal', mobil: false },
   { side: 'innstillinger', navn: 'Innstillinger', ikon: 'innstillinger', mobil: false },
 ];
-const SIDER = new Set<string>([...MENY.map((m) => m.side), 'mer']);
+const SIDER = new Set<string>([...MENY.map((m) => m.side), 'mer', 'plan']);
 
 function lesHash(): { side: Side; param?: string; anker?: string } {
   const [s, param, anker] = location.hash.slice(1).split('/');
-  return { side: (SIDER.has(s) ? s : 'idag') as Side, param, anker };
+  return { side: (SIDER.has(s) ? s : 'krise') as Side, param, anker };
 }
 
 interface Fokus { tittel: string; innhold: ReactNode }
@@ -94,6 +95,7 @@ function Hoved() {
   const k = rute.side === 'les' && rute.param ? kapittel(rute.param) : undefined;
   const side = (
     <>
+      {rute.side === 'krise' && <KriseSide d={d} apne={apne} />}
       {rute.side === 'idag' && <Dashboard d={d} apne={apne} gaTil={gaTil} />}
       {rute.side === 'kodelab' && <KodelabSide d={d} modus={rute.param} apne={apne} />}
       {rute.side === 'plan' && <PlanSide d={d} dato={rute.param} apne={apne} gaTil={gaTil} />}
@@ -126,14 +128,14 @@ function Hoved() {
         </nav>
         <div className="sidemeny-bunn">
           <SynkMerke onKlikk={() => gaTil('innstillinger', 'synk')} />
-          <div className="nedtelling"><b className="tall">{igjen}</b> dager til REA3050<br /><span className="liten">mandag 30. november</span></div>
+          <div className="nedtelling"><b className="tall">{igjen}</b> {igjen === 1 ? 'dag' : 'dager'} til REA3050<br /><span className="liten">mandag 30. november</span></div>
           <div className="rad">{temaKnapp}<button className="ikonknapp" onClick={laas} aria-label="Lås appen" title="Lås appen"><Ikon navn="laas" /></button></div>
         </div>
       </aside>
 
       <header className="mobiltopp">
         <span className="logo">IT2</span>
-        <span className="mobiltopp-dager"><b className="tall">{igjen}</b> dager · <SynkMerke onKlikk={() => gaTil('innstillinger', 'synk')} /></span>
+        <span className="mobiltopp-dager"><b className="tall">{igjen}</b> {igjen === 1 ? 'dag' : 'dager'} · <SynkMerke onKlikk={() => gaTil('innstillinger', 'synk')} /></span>
         <span className="mobiltopp-knapper">{temaKnapp}
           <button className="ikonknapp" onClick={() => gaTil('mer')} aria-label="Mer: verksted, oppgavebank, feillogg, eksamensinfo, innstillinger"><Ikon navn="innstillinger" /></button></span>
       </header>
