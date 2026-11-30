@@ -19,7 +19,7 @@ import type { AppData, KmId } from './typer';
 import { HelgBeredskap, HelgOkt } from './helg/Kodelab';
 import { beredskap, datoNokkel, forfalteRep, gjentakendeFeil, mestring } from './vurdering';
 
-export type Side = 'krise' | 'idag' | 'kodelab' | 'plan' | 'les' | 'verksted' | 'muntlig' | 'sim' | 'bank' | 'feil' | 'info' | 'innstillinger' | 'mer';
+export type Side = 'lesov' | 'krise' | 'idag' | 'kodelab' | 'plan' | 'les' | 'verksted' | 'muntlig' | 'sim' | 'bank' | 'feil' | 'info' | 'innstillinger' | 'mer';
 export type Apne = (tittel: string, lag: (lukk: () => void) => ReactNode) => void;
 export type GaTil = (side: Side, param?: string) => void;
 

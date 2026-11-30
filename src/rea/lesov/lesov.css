@@ -1,0 +1,104 @@
+/* LES OG ØV – lesbarhet først: stor tekst, korte linjer, diskret fargekoding. */
+.lesov { font-size: 17px; }
+.lesov .md, .lesov .md p, .lesov .md li { font-size: 17px; line-height: 1.65; }
+.lo-kapittel { max-width: 760px; }
+.lo-kapittel h2 { font-size: 21px; margin-bottom: 6px; }
+
+/* Faner */
+.lo-faner { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--kant); padding-bottom: 6px; position: sticky; top: 0; z-index: 4; background: var(--bg); padding-top: 6px; }
+.lo-fane { background: none; border: 0; padding: 8px 12px; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 600; color: var(--dempet); cursor: pointer; min-height: 40px; }
+.lo-fane:hover { background: var(--flate-2); color: var(--tekst); }
+.lo-fane.aktiv { background: var(--aksent-svak); color: var(--aksent); }
+
+/* Prioritet: konsekvent og diskret */
+.lo-prio { display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; letter-spacing: .03em; padding: 2px 9px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.lo-prio-maa { color: var(--rod); border-color: var(--rod); background: var(--rod-svak); }
+.lo-prio-bor { color: var(--gul); border-color: var(--gul); background: var(--gul-svak); }
+.lo-prio-kj { color: var(--dempet); border-color: var(--kant); background: var(--flate-2); }
+.lo-rod { color: var(--rod); }
+
+/* Oversikt */
+.lo-tall { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.lo-tall .flate { gap: 2px; padding: 12px 14px; }
+.lo-tall .tall { font-size: 24px; }
+@media (max-width: 640px) { .lo-tall { grid-template-columns: repeat(2, 1fr); } }
+.lo-loype { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.lo-steg { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid var(--kant); border-radius: 12px; background: var(--flate); }
+.lo-steg.aktiv { border-color: var(--aksent); background: var(--aksent-svak); }
+.lo-steg.ferdig .lo-steg-nr { background: var(--gronn-svak); color: var(--gronn); border-color: var(--gronn); }
+.lo-steg-nr { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--kant); display: grid; place-items: center; font-weight: 700; }
+.lo-steg-tekst { display: flex; flex-direction: column; gap: 4px; }
+.lo-steg-knapper { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+@media (max-width: 640px) { .lo-steg { grid-template-columns: 36px 1fr; } .lo-steg-knapper { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; } }
+.lo-delvalg { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+
+/* Kapitteloversikt */
+.lo-kapliste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.lo-kaprad { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; font: inherit; color: inherit; cursor: pointer; padding: 10px 12px; border: 1px solid var(--kant); border-radius: 10px; background: var(--flate); }
+.lo-kaprad:hover { border-color: var(--aksent); }
+.lo-kaprad.lest { background: var(--gronn-svak); border-color: transparent; }
+.lo-kapnr { width: 26px; flex: none; text-align: right; color: var(--dempet); font-weight: 600; font-size: 14px; }
+.lo-kaptittel { flex: 1; font-weight: 600; }
+.lo-kapmeta { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+/* Kapittel */
+.lo-kaphode h1 { font-size: clamp(26px, 4vw, 32px); }
+.lo-blokk { display: flex; flex-direction: column; gap: 8px; }
+.lo-def { border-left: 4px solid var(--aksent); background: var(--aksent-svak); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.lo-def p { font-size: 18px; font-weight: 500; line-height: 1.55; margin: 0; }
+.lo-feil h2 { color: var(--rod); }
+.lo-sjekk { border: 1px solid var(--kant); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; background: var(--flate); }
+.lo-sjekk-spm { font-weight: 600; margin: 0; }
+.lo-svar { border-left: 4px solid var(--gronn); background: var(--gronn-svak); border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; }
+.lo-rubrikk .knapp { min-height: 38px; padding: 6px 14px; }
+.lo-begrepchips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.lo-begrepchips .chip { cursor: pointer; font-size: 14px; }
+
+/* Ordliste */
+.lo-filtre .input { font-size: 17px; }
+.lo-filterchip { cursor: pointer; font-size: 14px; padding: 5px 12px; }
+.lo-begreper { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.lo-begrep { gap: 6px; padding: 12px 14px; }
+.lo-begrep.kan { border-left: 4px solid var(--gronn); }
+.lo-begrep.usikker { border-left: 4px solid var(--gul); }
+.lo-begrep-hode { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; font-size: 18px; }
+.lo-begrep-kropp p { margin: 0; }
+.lo-ikke { color: var(--rod); }
+
+/* Flashcards */
+.lo-okt-topp { gap: 6px; }
+.lo-kort { background: var(--flate); border: 2px solid var(--kant); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px; outline: none; }
+.lo-kort:focus-visible { border-color: var(--aksent); }
+.lo-forside .md, .lo-forside .md p { font-size: 21px; font-weight: 600; line-height: 1.45; }
+.lo-forside .md-boks .md p { font-size: 18px; font-weight: 500; }
+.lo-bakside .md p, .lo-bakside p { margin: 0; }
+.lo-vurder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media (max-width: 640px) { .lo-vurder { grid-template-columns: repeat(2, 1fr); } }
+.lo-vurder .knapp { flex-direction: column; gap: 2px; min-height: 58px; }
+.lo-tast { font-size: 11px; opacity: .75; font-weight: 500; }
+.lo-v-ikke { background: var(--rod); color: var(--aksent-tekst); }
+.lo-v-vanskelig { background: var(--gul); color: #1d1300; }
+.lo-v-husket { background: var(--aksent); }
+.lo-v-lett { background: var(--gronn); color: var(--aksent-tekst); }
+.lo-paa { border-color: var(--gronn) !important; color: var(--gronn) !important; }
+.lo-forrige { border-style: dashed; }
+.lo-statusrad { display: flex; gap: 8px; flex-wrap: wrap; }
+.lo-status { padding: 6px 12px; border-radius: 10px; background: var(--flate-2); }
+.chip.lo-st-vanskelig, .lo-status.lo-st-vanskelig { background: var(--rod-svak); color: var(--rod); }
+.chip.lo-st-husket, .lo-status.lo-st-husket { background: var(--aksent-svak); color: var(--aksent); }
+.chip.lo-st-mestret, .lo-status.lo-st-mestret { background: var(--gronn-svak); color: var(--gronn); }
+.lo-tabell { width: 100%; border-collapse: collapse; font-size: 15px; }
+.lo-tabell th, .lo-tabell td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--kant); }
+
+/* Husk og forklar / eksamen */
+.lo-oppgave .md p { font-size: 18px; }
+.lo-egne { white-space: pre-wrap; margin: 0; }
+.lo-nokkel { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.lo-nokkel li { color: var(--dempet); }
+.lo-nokkel li.ok { color: var(--gronn); font-weight: 600; }
+.lo-eksoppsum { list-style: none; padding: 0; margin: 0; }
+@media (max-width: 640px) {
+  .lo-faner { position: static; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .lo-fane { flex: none; }
+  .lesov .md, .lesov .md p, .lesov .md li { font-size: 16.5px; }
+}

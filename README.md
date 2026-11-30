@@ -6,7 +6,27 @@ informasjonsskrivet i Privatistportalen har alltid forrang.
 
 **Åpne appen:** https://r4n-wav.github.io/it2/ (krever PIN-kode)
 
-## KRISEØKT – 2 TIMER (søndag 29.11 kl. 17:30–19:30) – hovedsaken
+## LES OG ØV (eksamensdagen 30.11) – appen åpner her
+
+Appen åpner nå på **Les og øv** (`#lesov`), øverst i menyen. Alt innhold er bygget inn og virker offline.
+
+- **Start læringsøkt**: seks steg (Les smart 20 min → 25 kjernebegreper → flashcards → OOP/testing/feilsøking →
+  bredde → vanskelige kort + eksamensrunde). Ingen nedtelling, fritt hopp, anbefalt neste steg vises.
+- **Les pensum**: 36 kapitler i fem deler (programmering, OOP, kvalitet/utvikling, data, ansvarlig teknologi), merket
+  MÅ KUNNE / BØR KUNNE / KJENNE IGJEN, med «Start her»-rute. Hvert kapittel: hva det handler om, grundig forklaring,
+  definisjon, eksempel, kode (Java) eller pseudokode, misforståelser, sensorspørsmål, sjekkspørsmål med skjult svar,
+  koblinger. Leseposisjonen huskes.
+- **Fagbegreper**: 109 begreper, søk i begrep og definisjon, filter på sju kategorier, «ikke forveksle med».
+- **Flashcards**: 134 kort i sju typer (begrep, omvendt, skill mellom, praksis, kodeforståelse, feilsøking, muntlig).
+  Svaret er låst til du har skrevet noe, markert «egne ord» eller tenkt i 4 sek. Fire vurderinger; «Husket ikke»
+  kommer tilbake etter 4 kort, «Vanskelig» senere, og økten slutter med en blandet runde (vanskelige + MÅ KUNNE).
+  Tastatur: Enter/mellomrom, 1–4, ←/→. Økter på 10 eller 25 kort med filtre.
+- **Husk og forklar**: 26 oppgaver med svarstruktur, enkel nøkkelordsjekk (ikke AI-vurdering), modellforslag og
+  egenvurdering mangler/delvis/god. **Eksamensrunde**: 5 blandede spørsmål, ett om gangen.
+- Innhold: `src/rea/lesov/innhold/*.md` (grunnlag: `src/fagstoff/IT2_REA3050_LES_OG_OV_FAGBEGREPER_OG_FLASHCARDS.md`
+  og pensumfilene). Fremdrift: egen localStorage-nøkkel `it2-lesov-v1` (synkroniseres ikke via Gist).
+
+## KRISEØKT – 2 TIMER (søndag 29.11 kl. 17:30–19:30) 
 
 Appen åpner nå på **KRISEØKT – 2 timer** (`#krise`). Én knapp – **Start økten** / **Fortsett der jeg slapp** – og sju deler
 med tidsbudsjett (8/25/25/20/20/17/5 min). Timeren regnes fra du trykker Start og veileder, men avbryter aldri.

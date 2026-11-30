@@ -15,8 +15,10 @@ import { forfalteRep } from './rea/vurdering';
 import { useTema, type Tema } from './theme';
 import { KodelabSide } from './rea/helg/Kodelab';
 import { KriseSide } from './rea/krise/Krise';
+import { LesOgOvSide } from './rea/lesov/LesOgOv';
 
 const MENY: { side: Side; navn: string; ikon: string; mobil: boolean }[] = [
+  { side: 'lesov', navn: 'Les og øv', ikon: 'kort', mobil: true },
   { side: 'krise', navn: 'KRISEØKT – 2 timer', ikon: 'spill', mobil: true },
   { side: 'idag', navn: 'Status', ikon: 'idag', mobil: false },
   { side: 'kodelab', navn: 'Kodelab', ikon: 'kode', mobil: true },
@@ -33,7 +35,7 @@ const SIDER = new Set<string>([...MENY.map((m) => m.side), 'mer', 'plan']);
 
 function lesHash(): { side: Side; param?: string; anker?: string } {
   const [s, param, anker] = location.hash.slice(1).split('/');
-  return { side: (SIDER.has(s) ? s : 'krise') as Side, param, anker };
+  return { side: (SIDER.has(s) ? s : 'lesov') as Side, param, anker };
 }
 
 interface Fokus { tittel: string; innhold: ReactNode }
@@ -95,6 +97,7 @@ function Hoved() {
   const k = rute.side === 'les' && rute.param ? kapittel(rute.param) : undefined;
   const side = (
     <>
+      {rute.side === 'lesov' && <LesOgOvSide param={rute.param} />}
       {rute.side === 'krise' && <KriseSide d={d} apne={apne} />}
       {rute.side === 'idag' && <Dashboard d={d} apne={apne} gaTil={gaTil} />}
       {rute.side === 'kodelab' && <KodelabSide d={d} modus={rute.param} apne={apne} />}
